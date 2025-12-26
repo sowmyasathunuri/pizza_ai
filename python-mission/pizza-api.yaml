@@ -1,0 +1,90 @@
+openapi: 3.0.0
+info:
+  title: Mission Pizza API
+  description: A simple API for ordering pizzas and tracking them.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /menu:
+    get:
+      operationId: list_menu
+      summary: List available pizzas
+      description: Returns a list of all pizzas on the menu.
+      responses:
+        '200':
+          description: A list of pizzas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+                    price:
+                      type: number
+  /orders:
+    post:
+      operationId: place_order
+      summary: Place a new order
+      description: Order one or more pizzas.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items:
+                    type: string
+                    description: IDs or names of pizzas
+                customer_name:
+                  type: string
+              required:
+                - items
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id:
+                    type: string
+                  status:
+                    type: string
+                  estimated_time:
+                    type: integer
+                    description: Minutes
+  /orders/{order_id}:
+    get:
+      operationId: get_order_status
+      summary: Get order status
+      parameters:
+        - in: path
+          name: order_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the order to track
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id:
+                    type: string
+                  status:
+                    type: string
+                  eta:
+                    type: string

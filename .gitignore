@@ -1,0 +1,26 @@
+.env
+.env.example
+node_modules
+Mission Pizza.pdf
+public
+# Python
+__pycache__
+*.pyc
+
+# Virtual Environment
+venv
+env
+
+# IDE
+.idea
+.vscode
+
+# Logs
+*.log
+
+# Build
+build
+dist
+
+# Temporary
+*~

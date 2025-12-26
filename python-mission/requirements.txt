@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+groq
+python-dotenv
+pyyaml
+requests
+httpx
+pydantic
